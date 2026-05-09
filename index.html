@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreya Tripathi — Cloud & IT Operations Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #0F6E56;
+    --bg: #FAFAF8;
+    --bg-card: #FFFFFF;
+    --text: #1A1A18;
+    --text-muted: #6B6B67;
+    --text-faint: #A0A09C;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 2rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-inner { width: 100%; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-bio {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: 1.5px solid var(--border-strong);
+    color: var(--text);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 2.5rem;
+    color: var(--text);
+  }
+
+  hr.divider {
+    max-width: 900px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 4px 20px rgba(29,158,117,0.08);
+  }
+
+  .skill-card-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .skill-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-date-col {
+    font-size: 12px;
+    color: var(--text-faint);
+    padding-top: 3px;
+    line-height: 1.5;
+  }
+
+  .exp-current {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-top: 5px;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-content-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .exp-content-company {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(29,158,117,0.10);
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .project-icon { font-size: 22px; }
+
+  .project-link-icon {
+    font-size: 14px;
+    color: var(--text-faint);
+    transition: color 0.2s;
+  }
+
+  .project-card:hover .project-link-icon { color: var(--teal); }
+
+  .project-name {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .project-lang {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  .lang-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .lang-dot.py { background: #3572A5; }
+  .lang-dot.js { background: #F1E05A; }
+  .lang-dot.html { background: #E34C26; }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .edu-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .edu-degree { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .edu-school { font-size: 14px; color: var(--text-muted); }
+  .edu-year { font-size: 12px; color: var(--text-faint); margin-top: 6px; }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-card:hover { border-color: var(--teal); background: var(--teal-light); }
+
+  .contact-icon { font-size: 22px; }
+  .contact-label { font-size: 11px; color: var(--text-faint); letter-spacing: 0.05em; }
+  .contact-val { font-size: 13px; font-weight: 500; margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 12px;
+    color: var(--text-faint);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * {
+    animation: fadeUp 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-bio { animation-delay: 0.3s; }
+  .hero-ctas { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+
+  /* MOBILE */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero { padding: 90px 1.25rem 3rem; }
+    section { padding: 4rem 1.25rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .hero-stats { gap: 2rem; }
+    .edu-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Shreya Tripathi</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">📍 Toronto, ON</div>
+    <h1>Cloud & IT<br><em>Operations</em><br>Specialist</h1>
+    <p class="hero-bio">
+      2+ years building and securing enterprise IT infrastructure across Azure, Active Directory, and Microsoft 365 — with a focus on zero-downtime operations, identity governance, and measurable cost savings.
+    </p>
+    <div class="hero-ctas">
+      <a href="mailto:shreyaa1904@gmail.com" class="btn-primary">✉ Get in touch</a>
+      <a href="https://www.linkedin.com/in/sat04" target="_blank" class="btn-outline">LinkedIn ↗</a>
+      <a href="https://github.com/stripathi6" target="_blank" class="btn-outline">GitHub ↗</a>
+      <a href="https://www.instagram.com/wohooshreya" target="_blank" class="btn-outline">Instagram ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years experience</div>
+      </div>
+      <div>
+        <div class="stat-num">400+</div>
+        <div class="stat-label">End users supported</div>
+      </div>
+      <div>
+        <div class="stat-num">99%+</div>
+        <div class="stat-label">Azure uptime maintained</div>
+      </div>
+      <div>
+        <div class="stat-num">70%</div>
+        <div class="stat-label">Cloud cost reduction</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-eyebrow">Expertise</p>
+  <h2 class="section-title">Technical skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <div class="skill-card-title">Cloud & Azure</div>
+      <div class="tags">
+        <span class="tag">Azure AD</span>
+        <span class="tag">Azure VMs</span>
+        <span class="tag">Azure Intune</span>
+        <span class="tag">Cost optimization</span>
+        <span class="tag">Resource tagging</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔐</div>
+      <div class="skill-card-title">Identity & access management</div>
+      <div class="tags">
+        <span class="tag">Active Directory</span>
+        <span class="tag">RBAC</span>
+        <span class="tag">SSO / MFA</span>
+        <span class="tag">MDM / MAM</span>
+        <span class="tag">User provisioning</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🖥️</div>
+      <div class="skill-card-title">Systems & infrastructure</div>
+      <div class="tags">
+        <span class="tag">Windows Server 2016–22</span>
+        <span class="tag">Microsoft Exchange</span>
+        <span class="tag">Group Policy</span>
+        <span class="tag">VPN / Cisco</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🌐</div>
+      <div class="skill-card-title">Networking & security</div>
+      <div class="tags">
+        <span class="tag">DNS / DHCP</span>
+        <span class="tag">Firewall basics</span>
+        <span class="tag">CrowdStrike</span>
+        <span class="tag">Endpoint protection</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🎫</div>
+      <div class="skill-card-title">Support tools & ITSM</div>
+      <div class="tags">
+        <span class="tag">ServiceNow</span>
+        <span class="tag">Jira</span>
+        <span class="tag">ConnectWise</span>
+        <span class="tag">Microsoft Teams</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">📱</div>
+      <div class="skill-card-title">Microsoft 365 & MDM</div>
+      <div class="tags">
+        <span class="tag">Exchange Online</span>
+        <span class="tag">SharePoint</span>
+        <span class="tag">OneDrive</span>
+        <span class="tag">iOS & Android</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-eyebrow">Work history</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-date-col">
+        Jan 2025<br>— Present
+        <div class="exp-current">Current</div>
+      </div>
+      <div>
+        <div class="exp-content-title">Cloud & IT Operations Specialist</div>
+        <div class="exp-content-company">NRT Technology Corp · Toronto, ON</div>
+        <ul class="exp-bullets">
+          <li>Maintained 99%+ uptime across Azure cloud services by proactively administering Active Directory and file servers — zero SLA breaches in business-critical operations.</li>
+          <li>Led migration of cloud resources from Pay-As-You-Go to DevTest subscription, contributing to up to 70% cost savings through governance improvements.</li>
+          <li>Executed Azure VM migrations across subscriptions with zero downtime, preserving full security, connectivity, and performance throughout each cutover.</li>
+          <li>Drove mobile device compliance via Microsoft Intune — MDM/MAM policies, device enrolment, compliance rules, and app deployments for iOS and Windows.</li>
+          <li>Strengthened security posture by administering SSO, MFA, and identity governance tools for all staff, reducing unauthorized access risks across enterprise systems.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date-col">Apr 2024<br>— Dec 2024</div>
+      <div>
+        <div class="exp-content-title">Helpdesk Associate</div>
+        <div class="exp-content-company">NRT Technology · Toronto, ON</div>
+        <ul class="exp-bullets">
+          <li>Provided Tier 1/2 support for 400+ employees across Canada, USA, and Asia on Windows and macOS endpoints.</li>
+          <li>Managed incident triage, prioritization, and escalation in Jira and ServiceNow, consistently meeting SLA targets.</li>
+          <li>Streamlined onboarding and offboarding via accurate account provisioning, mailbox creation, and access permissions — reducing IT setup delays.</li>
+          <li>Supported Microsoft Intune and CrowdStrike deployments, compliance policy enforcement, and incident containment.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow">GitHub</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <a href="https://github.com/stripathi6/raspberrypi" target="_blank" class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🍓</div>
+        <span class="project-link-icon">↗</span>
+      </div>
+      <div class="project-name">IoT with TML & Kafka on Raspberry Pi</div>
+      <div class="project-desc">Hands-on IoT infrastructure project covering Docker, Kubernetes, VMware, Cisco Packet Tracer configs, Airflow pipelines, and an IoT dashboard. Demonstrates real infrastructure deployment skills.</div>
+      <div class="tags" style="margin-top:4px;">
+        <span class="tag">Python</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">IoT</span><span class="tag">Kafka</span>
+      </div>
+      <div class="project-lang"><span class="lang-dot py"></span> Python · HTML · Shell</div>
+    </a>
+
+    <a href="https://github.com/stripathi6/csp451-sentiment-dashboard" target="_blank" class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📊</div>
+        <span class="project-link-icon">↗</span>
+      </div>
+      <div class="project-name">Sentiment Analysis Dashboard</div>
+      <div class="project-desc">A Flask-based web application that performs sentiment analysis and visualises results through an interactive HTML dashboard. Shows ability to build data-driven web apps end-to-end.</div>
+      <div class="tags" style="margin-top:4px;">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">NLP</span>
+      </div>
+      <div class="project-lang"><span class="lang-dot py"></span> Python · HTML</div>
+    </a>
+
+    <a href="https://github.com/stripathi6/CSP451-CheckPoint1-Shreya" target="_blank" class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🔧</div>
+        <span class="project-link-icon">↗</span>
+      </div>
+      <div class="project-name">CSP451 Version Control & GitHub</div>
+      <div class="project-desc">Academic project focused on version control workflows, branching strategies, and collaborative development using GitHub — foundational DevOps skills.</div>
+      <div class="tags" style="margin-top:4px;">
+        <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">HTML</span>
+      </div>
+      <div class="project-lang"><span class="lang-dot html"></span> HTML · JavaScript</div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EDUCATION -->
+<section>
+  <p class="section-eyebrow">Academic background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-card">
+    <div class="edu-badge">🎓</div>
+    <div>
+      <div class="edu-degree">Advanced Diploma — Computer Systems Technology</div>
+      <div class="edu-school">Seneca Polytechnic · Toronto, ON</div>
+      <div class="edu-year">2023 – 2026</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-eyebrow">Get in touch</p>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-grid">
+    <a href="mailto:shreyaa1904@gmail.com" class="contact-card">
+      <span class="contact-icon">✉️</span>
+      <div>
+        <div class="contact-label">EMAIL</div>
+        <div class="contact-val">shreyaa1904@gmail.com</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/sat04" target="_blank" class="contact-card">
+      <span class="contact-icon">💼</span>
+      <div>
+        <div class="contact-label">LINKEDIN</div>
+        <div class="contact-val">linkedin.com/in/sat04</div>
+      </div>
+    </a>
+    <a href="https://github.com/stripathi6" target="_blank" class="contact-card">
+      <span class="contact-icon">🐙</span>
+      <div>
+        <div class="contact-label">GITHUB</div>
+        <div class="contact-val">github.com/stripathi6</div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/wohooshreya" target="_blank" class="contact-card">
+      <span class="contact-icon">📸</span>
+      <div>
+        <div class="contact-label">INSTAGRAM</div>
+        <div class="contact-val">@wohooshreya</div>
+      </div>
+    </a>
+    <div class="contact-card">
+      <span class="contact-icon">📍</span>
+      <div>
+        <div class="contact-label">LOCATION</div>
+        <div class="contact-val">Toronto, ON · M1V 2L3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shreya Tripathi · Built with care</p>
+</footer>
+
+</body>
+</html>
