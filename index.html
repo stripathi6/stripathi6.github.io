@@ -6,6 +6,7 @@
 <title>Shreya Tripathi — Cloud & IT Operations Specialist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
   :root {
     --teal: #1D9E75;
@@ -451,7 +452,21 @@
 
   .contact-card:hover { border-color: var(--teal); background: var(--teal-light); }
 
-  .contact-icon { font-size: 22px; }
+  .contact-icon {
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .contact-icon.envelope { color: #EA4335; }
+  .contact-icon.linkedin { color: #0A66C2; }
+  .contact-icon.github { color: #1b1f24; }
+  .contact-icon.instagram { color: #E1306C; }
+  .contact-icon.location { color: #1D9E75; }
+
   .contact-label { font-size: 11px; color: var(--text-faint); letter-spacing: 0.05em; }
   .contact-val { font-size: 13px; font-weight: 500; margin-top: 2px; }
 
@@ -514,7 +529,7 @@
       2+ years building and securing enterprise IT infrastructure across Azure, Active Directory, and Microsoft 365 — with a focus on zero-downtime operations, identity governance, and measurable cost savings.
     </p>
     <div class="hero-ctas">
-      <a href="mailto:shreyaa1904@gmail.com" class="btn-primary">✉ Get in touch</a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shreyaa1904@gmail.com" target="_blank" class="btn-primary">✉ Get in touch</a>
       <a href="https://www.linkedin.com/in/sat04" target="_blank" class="btn-outline">LinkedIn ↗</a>
       <a href="https://github.com/stripathi6" target="_blank" class="btn-outline">GitHub ↗</a>
       <a href="https://www.instagram.com/wohooshreya" target="_blank" class="btn-outline">Instagram ↗</a>
@@ -728,36 +743,36 @@
   <p class="section-eyebrow">Get in touch</p>
   <h2 class="section-title">Contact</h2>
   <div class="contact-grid">
-    <a href="mailto:shreyaa1904@gmail.com" class="contact-card">
-      <span class="contact-icon">✉️</span>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shreyaa1904@gmail.com" target="_blank" class="contact-card">
+      <i class="fa-solid fa-envelope contact-icon envelope"></i>
       <div>
         <div class="contact-label">EMAIL</div>
         <div class="contact-val">shreyaa1904@gmail.com</div>
       </div>
     </a>
     <a href="https://www.linkedin.com/in/sat04" target="_blank" class="contact-card">
-      <span class="contact-icon">💼</span>
+      <i class="fa-brands fa-linkedin contact-icon linkedin"></i>
       <div>
         <div class="contact-label">LINKEDIN</div>
         <div class="contact-val">linkedin.com/in/sat04</div>
       </div>
     </a>
     <a href="https://github.com/stripathi6" target="_blank" class="contact-card">
-      <span class="contact-icon">🐙</span>
+      <i class="fa-brands fa-github contact-icon github"></i>
       <div>
         <div class="contact-label">GITHUB</div>
         <div class="contact-val">github.com/stripathi6</div>
       </div>
     </a>
     <a href="https://www.instagram.com/wohooshreya" target="_blank" class="contact-card">
-      <span class="contact-icon">📸</span>
+      <i class="fa-brands fa-instagram contact-icon instagram"></i>
       <div>
         <div class="contact-label">INSTAGRAM</div>
         <div class="contact-val">@wohooshreya</div>
       </div>
     </a>
     <div class="contact-card">
-      <span class="contact-icon">📍</span>
+      <i class="fa-solid fa-location-dot contact-icon location"></i>
       <div>
         <div class="contact-label">LOCATION</div>
         <div class="contact-val">Toronto, ON · M1V 2L3</div>
